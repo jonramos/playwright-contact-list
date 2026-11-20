@@ -99,9 +99,13 @@ test.describe('Users API', () => {
 })
 
 test.afterEach('clean up the database', async ({ request }) => {
+    try {
     await request.delete(`${API_URL}/users/me`, {
         headers: {
             Authorization: `Bearer ${user.token}`,
         },
     })
+    } catch (error) {
+        console.error('Error during database cleanup:', error)
+    }
 })
