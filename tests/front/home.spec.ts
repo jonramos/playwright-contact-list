@@ -1,17 +1,19 @@
 import { test, expect } from '@playwright/test'
 import { PageManager } from '../../pages/PageManager'
 
+test.beforeEach(async ({ page }) => {
+    const pm = new PageManager(page)
+    await pm.homePage.goto()
+})
+
 test.describe('Home Page', () => {
     test('should load page successfully', { tag: '@smoke' }, async ({ page }) => {
-        const pm = new PageManager(page)
-        await pm.homePage.goto()
-
         await expect(page).toHaveTitle('Contact List App')
     })
 
     test('should login successfully with valid credentials', async ({ page }) => {
         const pm = new PageManager(page)
-        await pm.homePage.goto()
+
         await pm.homePage.loginAs('test@fake.com', 'myPassword')
 
         await expect(page).toHaveURL(/.*\/contactList/)
@@ -29,7 +31,6 @@ test.describe('Home Page', () => {
         test(`should display error for ${name}`, async ({ page }) => {
             const pm = new PageManager(page)
 
-            await pm.homePage.goto()
             await pm.homePage.loginAs(email, password)
 
             await expect(page.locator('#error')).toContainText('Incorrect username or password')
