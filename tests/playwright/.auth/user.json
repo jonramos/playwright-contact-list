@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "token",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YjAwODcxYjgwYWMyNTAwMTVjMTcyOWYiLCJpYXQiOjE3OTUyNzM2ODh9.xDk0E6Cm_gDgjjhUwfLyLlr0yb-p-YIWmggx2q92OzY",
+      "domain": "thinking-tester-contact-list.herokuapp.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
