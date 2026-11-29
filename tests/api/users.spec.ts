@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { API_URL, createUser, TestUser } from './helpers/user'
+import { API_URL, createUser, TestUser } from '../../helpers/user'
 
 let user: TestUser
 

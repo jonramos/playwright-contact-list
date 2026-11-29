@@ -1,22 +1,11 @@
 import { test, expect } from '@playwright/test'
 import { PageManager } from '../../pages/PageManager'
-import { faker } from '@faker-js/faker'
+import { createContactData } from '../../helpers/contact'
 
 test.describe('Contact List', () => {
     test('should add a new contact', async ({ page }) => {
         const pm = new PageManager(page)
-        const contactData = {
-            firstName: faker.person.firstName(),
-            lastName: faker.person.lastName(),
-            dateOfBirth: faker.date.past().toISOString().split('T')[0],
-            email: faker.internet.email(),
-            phone: faker.phone.number({ style: 'mobile' }),
-            streetAddress1: faker.location.streetAddress(),
-            city: faker.location.city(),
-            stateOrProvince: faker.location.state(),
-            postalCode: faker.location.zipCode(),
-            country: faker.location.country(),
-        }
+        const contactData = createContactData()
 
         await pm.contactListPage.goto()
 
